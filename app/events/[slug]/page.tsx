@@ -2,16 +2,15 @@ import { notFound } from "next/navigation";
 import { events, getRelatedEvents } from "@/data/events";
 import EventDetailsClient from "@/components/events/EventDetailsClient";
 
-// Generate static params for all events
-export function generateStaticParams() {
+export async function generateStaticParams() {
   return events.map((event) => ({
     slug: event.slug,
   }));
 }
 
-// Generate metadata for each event
-export function generateMetadata({ params }: { params: { slug: string } }) {
-  const event = events.find((e) => e.slug === params.slug);
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const event = events.find((e) => e.slug === slug);
   if (!event) {
     return {
       title: "Event Not Found | Tick4All",
@@ -23,8 +22,9 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   };
 }
 
-export default function EventDetailsPage({ params }: { params: { slug: string } }) {
-  const event = events.find((e) => e.slug === params.slug);
+export default async function EventDetailsPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const event = events.find((e) => e.slug === slug);
 
   if (!event) {
     notFound();

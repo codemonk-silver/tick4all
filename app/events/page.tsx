@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, Suspense } from "react";
+import { useState, useMemo } from "react";
 import { motion } from "framer-motion";
 import { CalendarDays } from "lucide-react";
 import { events } from "@/data/events";
@@ -10,7 +10,7 @@ import EventFilters from "@/components/events/EventFilters";
 import EventGrid from "@/components/events/EventGrid";
 import SectionHeading from "@/components/ui/SectionHeading";
 
-function EventsContent() {
+export default function EventsPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedLocation, setSelectedLocation] = useState("All");
@@ -42,7 +42,6 @@ function EventsContent() {
           className="mb-8"
         />
 
-        {/* Search Bar */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -51,7 +50,6 @@ function EventsContent() {
           <EventSearch value={searchQuery} onChange={setSearchQuery} />
         </motion.div>
 
-        {/* Filter Toggle (Mobile) */}
         <div className="lg:hidden mb-4">
           <button
             onClick={() => setShowFilters(!showFilters)}
@@ -63,7 +61,6 @@ function EventsContent() {
         </div>
 
         <div className="flex gap-8">
-          {/* Filters Sidebar */}
           <div className={`${showFilters ? "block" : "hidden"} lg:block w-full lg:w-72 flex-shrink-0`}>
             <EventFilters
               selectedCategory={selectedCategory}
@@ -79,7 +76,6 @@ function EventsContent() {
             />
           </div>
 
-          {/* Events Grid */}
           <div className="flex-1">
             <div className="mb-4 flex items-center justify-between">
               <span className="text-[#A1A1AA] text-sm">
@@ -91,13 +87,5 @@ function EventsContent() {
         </div>
       </div>
     </div>
-  );
-}
-
-export default function EventsPage() {
-  return (
-    <Suspense fallback={<div className="min-h-screen pt-24 flex items-center justify-center text-white">Loading events...</div>}>
-      <EventsContent />
-    </Suspense>
   );
 }
