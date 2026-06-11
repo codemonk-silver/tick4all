@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #080812;
+  --color-bg-secondary: #11111F;
+  --color-bg-card: #171728;
+  --color-accent-gold: #F5B301;
+  --color-accent-purple: #7C3AED;
+  --color-text-primary: #FFFFFF;
+  --color-text-muted: #A1A1AA;
+  --color-success: #22C55E;
+  --color-danger: #EF4444;
+  --color-border: #2A2A3D;
+  --font-sora: "Sora", sans-serif;
+  --font-inter: "Inter", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #080812;
+    color: #FFFFFF;
+    font-family: "Inter", sans-serif;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #F5B301;
+    color: #080812;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #080812;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #2A2A3D;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #F5B301;
+  }
+}
+
+@layer utilities {
+  .text-glow {
+    text-shadow: 0 0 20px rgba(245, 179, 1, 0.3), 0 0 40px rgba(245, 179, 1, 0.1);
+  }
+
+  .card-glow {
+    box-shadow: 0 0 30px rgba(124, 58, 237, 0.1), 0 4px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .glass {
+    background: rgba(23, 23, 40, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(42, 42, 61, 0.5);
+  }
+
+  .glass-strong {
+    background: rgba(23, 23, 40, 0.9);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(42, 42, 61, 0.8);
+  }
+
+  .gradient-border {
+    position: relative;
+  }
+
+  .gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(135deg, #F5B301, #7C3AED);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
